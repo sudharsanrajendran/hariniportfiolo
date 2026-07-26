@@ -211,9 +211,15 @@
   .post-card{
     scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
     box-shadow:0 16px 30px -18px rgba(11,37,69,.25);
+    cursor:pointer;transition:transform .25s ease, box-shadow .25s ease;
   }
-  .post-media{aspect-ratio:1/1;background:linear-gradient(135deg,var(--blue-soft),var(--orange-soft));display:flex;align-items:center;justify-content:center;position:relative;}
-  .post-media span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--blue-deep);text-align:center;padding:0 16px;}
+  .post-card:hover{transform:translateY(-4px);box-shadow:0 20px 35px -14px rgba(30,90,232,0.2);}
+  .post-media{aspect-ratio:1/1;background:linear-gradient(135deg,var(--blue-soft),var(--orange-soft));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .post-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease;}
+  .post-card:hover .post-media img{transform:scale(1.05);}
+  .post-media .media-overlay{position:absolute;inset:0;background:rgba(11,37,69,0.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s ease;}
+  .post-card:hover .media-overlay{opacity:1;}
+  .post-media .zoom-badge{background:var(--orange);color:#fff;padding:6px 12px;border-radius:100px;font-size:11px;font-weight:700;font-family:'Sora',sans-serif;box-shadow:0 4px 12px rgba(255,107,44,0.4);}
   .post-body{padding:14px 16px;}
   .post-body b{font-size:13.5px;display:block;margin-bottom:4px;}
   .post-body small{color:var(--slate);font-size:11.5px;}
@@ -477,29 +483,44 @@
   <div class="wrap">
     <span class="feed-eyebrow"><span class="dot"></span>sample social media posts</span>
     <h2 class="reveal">A peek into the feed</h2>
-    <p class="intro reveal">Mockups from recent post concepts — swap these frames with real creative anytime.</p>
+    <p class="intro reveal">Real creative samples for clients across various niches — click any post to view in full resolution.</p>
   </div>
   <div class="wrap">
     <div class="post-scroller reveal">
-      <div class="post-card">
-        <div class="post-media"><span>Instagram Post mockup</span></div>
-        <div class="post-body"><b>Instagram Post</b><small>Feed-ready square creative</small></div>
+      <div class="post-card" onclick="openImageModal('WhatsApp Image 2026-07-26 at 1.00.57 PM.jpeg', 'Instagram Post — Harini Cake House')">
+        <div class="post-media">
+          <img src="WhatsApp Image 2026-07-26 at 1.00.57 PM.jpeg" alt="Instagram Post - Harini Cake House" loading="lazy">
+          <div class="media-overlay"><span class="zoom-badge">🔍 View HD</span></div>
+        </div>
+        <div class="post-body"><b>Instagram Post</b><small>Harini Cake House Creative</small></div>
       </div>
-      <div class="post-card">
-        <div class="post-media"><span>Facebook Post mockup</span></div>
-        <div class="post-body"><b>Facebook Post</b><small>Community-first update</small></div>
+      <div class="post-card" onclick="openImageModal('WhatsApp Image 2026-07-26 at 1.08.16 PM.jpeg', 'Facebook Post — Kidz Buggy Toys Shop')">
+        <div class="post-media">
+          <img src="WhatsApp Image 2026-07-26 at 1.08.16 PM.jpeg" alt="Facebook Post - Kidz Buggy Toys Shop" loading="lazy">
+          <div class="media-overlay"><span class="zoom-badge">🔍 View HD</span></div>
+        </div>
+        <div class="post-body"><b>Facebook Post</b><small>Kidz Buggy Toys Shop</small></div>
       </div>
-      <div class="post-card">
-        <div class="post-media"><span>Promotional Banner mockup</span></div>
-        <div class="post-body"><b>Promotional Banner</b><small>Offer & sale creative</small></div>
+      <div class="post-card" onclick="openImageModal('WhatsApp Image 2026-07-26 at 1.03.02 PM.jpeg', 'Promotional Banner — Power Zone Gym Summer Sale')">
+        <div class="post-media">
+          <img src="WhatsApp Image 2026-07-26 at 1.03.02 PM.jpeg" alt="Promotional Banner - Power Zone Gym" loading="lazy">
+          <div class="media-overlay"><span class="zoom-badge">🔍 View HD</span></div>
+        </div>
+        <div class="post-body"><b>Promotional Banner</b><small>Power Zone Gym Summer Sale</small></div>
       </div>
-      <div class="post-card">
-        <div class="post-media"><span>Educational Carousel mockup</span></div>
-        <div class="post-body"><b>Educational Carousel</b><small>Multi-slide value post</small></div>
+      <div class="post-card" onclick="openImageModal('WhatsApp Image 2026-07-26 at 12.58.39 PM.jpeg', 'Educational Carousel — TESRA Institute Creative Career')">
+        <div class="post-media">
+          <img src="WhatsApp Image 2026-07-26 at 12.58.39 PM.jpeg" alt="Educational Carousel - TESRA Institute" loading="lazy">
+          <div class="media-overlay"><span class="zoom-badge">🔍 View HD</span></div>
+        </div>
+        <div class="post-body"><b>Educational Carousel</b><small>TESRA Institute Career Course</small></div>
       </div>
-      <div class="post-card reel">
-        <div class="post-media"><span>Reel Cover mockup</span></div>
-        <div class="post-body"><b>Reel Cover Design</b><small>9:16 short-form cover</small></div>
+      <div class="post-card reel" onclick="openImageModal('WhatsApp Image 2026-07-26 at 12.13.19 PM.jpeg', 'Reel Cover Design — Social Media Marketing Course')">
+        <div class="post-media">
+          <img src="WhatsApp Image 2026-07-26 at 12.13.19 PM.jpeg" alt="Reel Cover Design - Digital Masterclass" loading="lazy">
+          <div class="media-overlay"><span class="zoom-badge">🔍 View HD</span></div>
+        </div>
+        <div class="post-body"><b>Reel Cover Design</b><small>Digital Marketing Course Cover</small></div>
       </div>
     </div>
   </div>
@@ -548,8 +569,8 @@
     <h2 class="reveal">Services We Provide</h2>
     <p class="intro reveal">High-impact poster designs, social media content, and visual branding solutions tailored for your business.</p>
     <div class="proj-grid reveal">
-      <div class="proj-card clickable" onclick="openImageModal('ChatGPT Image Jul 25, 2026, 03_47_01 PM.png', 'Toy Shop Poster Design — <a href=\'https://www.instagram.com/kidz_buggy_madurai?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==\' target=\'_blank\' style=\'color:#FF6B2C;text-decoration:underline;\'>@kidz_buggy_madurai ↗</a>')">
-        <div class="proj-media poster-media" style="background-image: url('ChatGPT Image Jul 25, 2026, 03_47_01 PM.png');">
+      <div class="proj-card clickable" onclick="openImageModal('WhatsApp Image 2026-07-26 at 1.08.16 PM.jpeg', 'Toy Shop Poster Design — <a href=\'https://www.instagram.com/kidz_buggy_madurai?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==\' target=\'_blank\' style=\'color:#FF6B2C;text-decoration:underline;\'>@kidz_buggy_madurai ↗</a>')">
+        <div class="proj-media poster-media" style="background-image: url('WhatsApp Image 2026-07-26 at 1.08.16 PM.jpeg');">
           <div class="media-overlay">
             <span class="zoom-badge">🔍 Tap to view HD Poster</span>
           </div>
