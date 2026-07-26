@@ -205,7 +205,7 @@
   @media(max-width:700px){.tool-grid{grid-template-columns:repeat(3,1fr);}}
 
   /* ---------- Sample posts mockups ---------- */
-  .post-scroller{display:grid;grid-template-columns:repeat(5,220px);gap:20px;overflow-x:auto;padding:10px 4px 26px;scroll-snap-type:x mandatory;}
+  .post-scroller{display:grid;grid-template-columns:repeat(5,220px);gap:20px;align-items:flex-start;overflow-x:auto;padding:10px 4px 26px;scroll-snap-type:x mandatory;}
   .post-scroller::-webkit-scrollbar{height:6px;}
   .post-scroller::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;}
   .post-card{
@@ -223,7 +223,8 @@
   .post-body{padding:14px 16px;}
   .post-body b{font-size:13.5px;display:block;margin-bottom:4px;}
   .post-body small{color:var(--slate);font-size:11.5px;}
-  .post-card.reel .post-media{aspect-ratio:9/16;}
+  .post-card.reel .post-media,
+  .post-card.portrait .post-media{aspect-ratio:9/16;}
 
   /* ---------- Calendar ---------- */
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;}
@@ -494,7 +495,7 @@
         </div>
         <div class="post-body"><b>Instagram Post</b><small>Harini Cake House Creative</small></div>
       </div>
-      <div class="post-card" onclick="openImageModal('WhatsApp Image 2026-07-26 at 1.08.16 PM.jpeg', 'Facebook Post — Kidz Buggy Toys Shop')">
+      <div class="post-card portrait" onclick="openImageModal('WhatsApp Image 2026-07-26 at 1.08.16 PM.jpeg', 'Facebook Post — Kidz Buggy Toys Shop')">
         <div class="post-media">
           <img src="WhatsApp Image 2026-07-26 at 1.08.16 PM.jpeg" alt="Facebook Post - Kidz Buggy Toys Shop" loading="lazy">
           <div class="media-overlay"><span class="zoom-badge">🔍 View HD</span></div>
